@@ -478,5 +478,21 @@ vs.forEach(function(v){var b=v.parentNode.querySelector('.sfsnd');
  b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused)v.play();show(v)});
  v.addEventListener('volumechange',function(){show(v)});
  v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})})})();</script>
+<script>/* 휴대폰: 영상을 누르면 전체 화면으로 크게, 소리 켜고 재생 */
+(function(){if(!matchMedia('(max-width:700px),(pointer:coarse)').matches)return;
+document.querySelectorAll('#ad,.sfpair video').forEach(function(v){
+ v.removeAttribute('controls');v.style.cursor='pointer';
+ v.addEventListener('click',function(e){e.preventDefault();
+  document.querySelectorAll('video').forEach(function(o){if(o!==v&&o.id!=='ad')o.pause()});
+  v.muted=false;if(v.id!=='ad')v.currentTime=v.currentTime||0;var pr=v.play();
+  if(v.requestFullscreen)v.requestFullscreen().catch(function(){});
+  else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+  else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();
+  v.setAttribute('controls','')});
+ function out(){if(!document.fullscreenElement&&!document.webkitFullscreenElement){v.removeAttribute('controls');if(v.id==='ad'){v.muted=true;v.play()}else{v.muted=true;v.pause()}if(window.dispatchEvent)v.dispatchEvent(new Event('volumechange'))}}
+ document.addEventListener('fullscreenchange',out);document.addEventListener('webkitfullscreenchange',out);v.addEventListener('webkitendfullscreen',out);
+});
+var n=document.createElement('style');n.textContent='.sfpair video,#ad{touch-action:manipulation}';document.head.appendChild(n);
+})();</script>
 </body>
 </html>
