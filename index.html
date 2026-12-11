@@ -142,6 +142,30 @@ footer img{height:40px;width:auto}
 .sfv{display:flex;flex-direction:column;gap:6px}
 .sfsnd{border:1px solid var(--line);background:#0c1a33;color:#fff;border-radius:99px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .sfsnd.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.ugg h2 em,.sync h3 em{font-style:normal;color:var(--lime)}
+.ugg>.wrap>.tag{margin-bottom:12px}
+.ugg-pros{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ugg-pros li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--soft);font-size:15px}
+.ugg-pros b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.ugg-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;align-items:start}
+.ugg-shots figure{margin:0}
+.ugg-shots img{width:100%;max-height:520px;object-fit:cover;object-position:top;border-radius:18px;border:4px solid #050d1c;background:#fff}
+.ugg-shots figcaption{margin-top:8px;color:var(--soft);font-size:14px}
+.ugg-shots figcaption b{display:block;color:var(--ink)}
+.sync{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:34px;background:linear-gradient(135deg,#132b52,#0f2342);border:1px solid var(--line);border-radius:20px;padding:28px}
+.sync h3{font-size:clamp(22px,2.6vw,30px);margin:10px 0}
+.sync p{color:var(--soft);margin:0 0 10px}
+.sync ul{margin:0;padding-left:20px;color:var(--soft)}
+.sync-r{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;text-align:center}
+.sync-r .node{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:22px}
+.sync-r .node b{display:block;font-size:17px}
+.sync-r .node small{display:block;color:var(--soft);font-size:13px}
+.sync-r .node.mid{border-color:var(--lime);box-shadow:0 0 0 3px rgba(166,226,46,.15)}
+.sync-r .arr{color:var(--lime);font-size:22px;line-height:1}
+.sync-r .zero{margin:10px 0 0;font-family:"Gothic A1",sans-serif;font-weight:900;font-size:24px;color:var(--ink)}
+.sync-r .zero em{font-style:normal;color:var(--lime);font-size:34px}
+@media(max-width:900px){.ugg-pros{grid-template-columns:1fr 1fr}.ugg-shots{grid-template-columns:1fr 1fr}.sync{grid-template-columns:1fr}}
+@media(max-width:600px){.ugg-pros{grid-template-columns:1fr}.ugg-shots img{max-height:360px}.sync{padding:20px}}
 /* 둘러보기 */
 button.btn{font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;background:transparent}
 dialog.tour{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--ink);padding:0;overflow:auto}
@@ -192,7 +216,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  <div class="wrap">
   <a href="#home" aria-label="직구하라 처음으로"><img src="img/logo.png" alt="직구하라 — 고민하지 말고, 쉽게 판매하라!"></a>
   <nav aria-label="메뉴">
-   <a href="#home" id="navTour">둘러보기</a><a href="#flow">사용 순서</a><a href="#features">기능</a><a href="#results">결과물</a><a href="#faq">자주 묻는 질문</a><a href="#join">상담</a>
+   <a href="#home" id="navTour">둘러보기</a><a href="#flow">사용 순서</a><a href="#features">기능</a><a href="#ugg-app">어그 재고앱</a><a href="#results">결과물</a><a href="#faq">자주 묻는 질문</a><a href="#join">상담</a>
   </nav>
   <a class="btn main" href="#join">상담하기</a>
  </div>
@@ -291,6 +315,45 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
     <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#1f9d63"/><circle cx="22" cy="22" r="11" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M11 22h22M22 11c4 4 4 18 0 22M22 11c-4 4-4 18 0 22" fill="none" stroke="#a6e22e" stroke-width="2.5"/></svg>
     <h3>실시간 환율·검색어</h3>
     <p>첫 화면에서 미국·호주·뉴질랜드·중국·일본 환율과 오늘의 인기 검색어를 바로 봐요.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band ugg" id="ugg-app">
+ <div class="wrap">
+  <span class="tag">어그 판매자 전용 · 무료 앱</span>
+  <h2>어그 재고, 휴대폰 앱으로 <em>실시간</em> 확인</h2>
+  <p class="lead" style="margin-top:12px">호주 어그 본사 재고와 내 단가를 휴대폰·PC 앱 하나로 봐요. 직구하라와 어그를 거래하는 판매자는 무료로 써요.</p>
+  <ul class="ugg-pros">
+   <li><b>🔎 품번만 넣으면 끝</b>제품코드를 넣으면 본사를 자동으로 찾아 색상×사이즈 재고표를 보여 줘요.</li>
+   <li><b>🏭 본사 3곳 · 창고별 재고</b>호주·중국 창고를 골라 보고, 입고 예정 수량과 날짜도 같이 봐요.</li>
+   <li><b>💲 내 단가 바로 확인</b>회원 등급에 맞는 단가와 한국 소비자가를 함께 보여 줘요.</li>
+   <li><b>🔔 입고·품절 대비 알림</b>품절 칸을 누르면 입고 알림, 숫자 칸은 'N개 이하로 줄면' 알림이 휴대폰으로 와요.</li>
+   <li><b>📲 휴대폰·PC 같은 앱</b>설치 파일 없이 홈 화면에 추가하면 앱처럼 써요. 안드로이드·아이폰·PC 모두 돼요.</li>
+   <li><b>📣 본사 공지·이벤트</b>신상 입고, 서버 점검 같은 소식을 앱 위 띠와 알림으로 바로 받아요.</li>
+  </ul>
+  <div class="ugg-shots">
+   <figure><img src="img/ugg_app_login.jpg" alt="어그 재고 앱 로그인 화면" width="780" height="1688" loading="lazy"><figcaption><b>로그인</b>가입 신청 → 승인 후 사용</figcaption></figure>
+   <figure><img src="img/ugg_app_stock.jpg" alt="어그 재고 조회 화면: 품번, 단가, 소비자가, 색상별 사이즈 재고표 (예시 값)" width="780" height="1690" loading="lazy"><figcaption><b>재고 조회</b>단가·재고를 한 화면에 (예시 값)</figcaption></figure>
+   <figure><img src="img/ugg_app_alert.jpg" alt="알림 걸기 창: 입고 알림과 재고 줄어듦 알림" width="780" height="926" loading="lazy"><figcaption><b>알림 걸기</b>입고되면 · N개 이하로 줄면</figcaption></figure>
+   <figure><img src="img/ugg_app_inbox.jpg" alt="받은 알림 화면: 입고됐어요 알림" width="780" height="1000" loading="lazy"><figcaption><b>받은 알림</b>입고 소식이 휴대폰으로</figcaption></figure>
+  </div>
+
+  <div class="sync">
+   <div class="sync-l">
+    <span class="tag">직구하라 프로그램 · 유료</span>
+    <h3>내 쇼핑몰 어그 재고까지 <em>자동 동기화</em></h3>
+    <p>본사 재고가 바뀌면 내 스마트스토어 옵션 재고를 매일 밤 자동으로 맞춰요. 본사에서 품절된 사이즈는 내 몰에서도 0으로 바뀌어서, 팔고 나서 "재고 없어요" 취소할 일이 없어요.</p>
+    <ul><li>매일 밤 12시 자동, 원할 땐 지금 바로 맞추기</li><li>색상·사이즈 옵션을 본사 재고와 자동으로 짝 맞춤</li><li>안전재고(본사 재고 − N개)·최대 표시 수량 설정</li><li>바꾸기 전 자동 백업, 같은 화면에서 되돌리기</li></ul>
+   </div>
+   <div class="sync-r" aria-label="본사 재고가 직구하라를 거쳐 내 판매몰 재고로 반영되는 흐름">
+    <div class="node">🏭<b>어그 본사 재고</b><small>호주·중국 창고</small></div>
+    <div class="arr">↓</div>
+    <div class="node mid">🔄<b>직구하라</b><small>옵션 짝 맞추기 · 안전재고</small></div>
+    <div class="arr">↓</div>
+    <div class="node">🛍️<b>내 스마트스토어</b><small>옵션 재고 자동 반영</small></div>
+    <p class="zero">품절취소 걱정 <em>0%</em></p>
    </div>
   </div>
  </div>
