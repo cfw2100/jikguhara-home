@@ -137,6 +137,11 @@ footer img{height:40px;width:auto}
 .cnkr-row>div>img{width:100%;height:auto;border-radius:10px;margin-bottom:8px}
 .cnkr-s{height:300px}
 .cnkr-n{font-size:13px;color:#9fb0cc;margin:10px 0 0}
+.sfpair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-items:start}
+.sfpair video{width:100%;max-height:300px;border-radius:10px;background:#000}
+.sfv{display:flex;flex-direction:column;gap:6px}
+.sfsnd{border:1px solid var(--line);background:#0c1a33;color:#fff;border-radius:99px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sfsnd.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
 /* 둘러보기 */
 button.btn{font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;background:transparent}
 dialog.tour{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--ink);padding:0;overflow:auto}
@@ -317,8 +322,11 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
       <figcaption><b>대표사진</b>모델 사진과 색상을 한 장에 정리</figcaption>
      </figure>
      <figure>
-      <video src="img/short_ob1037.mp4" poster="img/short_ob1037_poster.jpg" controls muted playsinline preload="none" style="border-radius:10px;max-height:300px;margin:0 auto" aria-label="메리제인 플랫 상품 쇼핑 숏폼 영상"></video>
-      <figcaption><b>광고·숏폼 영상</b>상품 사진으로 만든 30초 쇼핑 숏폼</figcaption>
+      <div class="sfpair">
+       <div class="sfv"><video src="img/short_ob1037b.mp4" poster="img/short_ob1037b_poster.jpg" controls muted playsinline preload="none" aria-label="메리제인 플랫 쇼핑 숏폼 (자막형)"></video><button type="button" class="sfsnd">🔇 소리 켜기</button></div>
+       <div class="sfv"><video src="img/short_ob1037.mp4" poster="img/short_ob1037_poster.jpg" controls muted playsinline preload="none" aria-label="메리제인 플랫 쇼핑 숏폼 (광고형)"></video><button type="button" class="sfsnd">🔇 소리 켜기</button></div>
+      </div>
+      <figcaption><b>광고·숏폼 영상</b>상품 사진으로 만든 30초 쇼핑 숏폼 2가지 (영상마다 소리 켜고 끄기)</figcaption>
      </figure>
     </div>
     <figure>
@@ -463,5 +471,11 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
 <script>
 (function(){var b=document.querySelectorAll('.cnkr-s'),busy=0;b.forEach(function(x,i){x.addEventListener('scroll',function(){if(busy)return;busy=1;var o=b[1-i],r=x.scrollTop/(x.scrollHeight-x.clientHeight||1);o.scrollTop=r*(o.scrollHeight-o.clientHeight);requestAnimationFrame(function(){busy=0})})})})();
 </script>
+<script>(function(){var vs=document.querySelectorAll('.sfpair video');
+function show(v){var b=v.parentNode.querySelector('.sfsnd');b.textContent=v.muted?'🔇 소리 켜기':'🔊 소리 끄기';b.classList.toggle('on',!v.muted)}
+vs.forEach(function(v){var b=v.parentNode.querySelector('.sfsnd');
+ b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused)v.play();show(v)});
+ v.addEventListener('volumechange',function(){show(v)});
+ v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})})})();</script>
 </body>
 </html>
