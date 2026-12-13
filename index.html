@@ -48,6 +48,9 @@ p{margin:0}
 .top nav a:hover{color:var(--ink);background:var(--card)}
 .top .btn{min-height:42px;padding:0 16px}
 .top .login{margin-left:-8px}
+.top .login.on{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-color:#9be15d;color:#fff}
+.top .logout{font-size:13px;color:#aab6c8;text-decoration:underline;white-space:nowrap;margin-left:-6px}
+@media(max-width:600px){.top .login.on{max-width:110px}.top .logout{display:none}}
 .paybtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .paybtns .btn{flex:1 1 140px}
 .paybtns .btn.sub{color:#1a2f5a;border-color:#1a2f5a}
@@ -226,7 +229,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
   <nav aria-label="메뉴">
    <a href="#home" id="navTour">둘러보기</a><a href="#flow">사용 순서</a><a href="#features">기능</a><a href="#ugg-app">어그 재고앱</a><a href="#results">결과물</a><a href="#faq">자주 묻는 질문</a><a href="#join">상담</a>
   </nav>
-  <a class="btn sub login" href="https://cfw2100.github.io/jikgu-pay/account.html">로그인</a>
+  <a class="btn sub login" href="member/account.html">로그인</a>
   <a class="btn main" href="#join">상담하기</a>
  </div>
 </header>
@@ -238,7 +241,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
     <h1>해외 직구 상품 등록,<br><span>엑셀 하나로</span> 한 번에 끝</h1>
     <div class="cta">
      <a class="btn main" href="#join">카카오로 상담하기</a>
-     <a class="btn sub" href="https://cfw2100.github.io/jikgu-pay/download.html">무료 체험</a>
+     <a class="btn sub" href="member/download.html">무료 체험</a>
      <button class="btn sub" type="button" id="tourOpen">둘러보기</button>
     </div>
    </div>
@@ -466,8 +469,8 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    </div>
    <div class="qr">카카오 채널 승인이 끝나면 이 자리에 QR 코드를 넣어요</div>
    <p class="price">이용료·분양 안내는 상담으로 알려 드려요.</p>
-   <div class="paybtns"><a class="btn main" href="https://cfw2100.github.io/jikgu-pay/account.html#to=plans">구독하기</a><a class="btn sub" href="https://cfw2100.github.io/jikgu-pay/download.html">무료 체험</a></div>
-   <p class="paynote">이미 구독했어요 → <a href="https://cfw2100.github.io/jikgu-pay/account.html#to=download">정식판 받기</a></p>
+   <div class="paybtns"><a class="btn main" href="member/account.html#to=plans">구독하기</a><a class="btn sub" href="member/download.html">무료 체험</a></div>
+   <p class="paynote">이미 구독했어요 → <a href="member/account.html#to=download">정식판 받기</a></p>
   </div>
  </div>
 </section>
@@ -480,7 +483,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <p>통신판매업 신고 제2021-대구북구-0818호</p>
    <p>대구광역시 북구 연경중앙로 11, 112동 905호</p>
    <p>상담 카카오톡 채널 '직구하라' · © 2026 직구하라</p>
-   <p><a href="https://cfw2100.github.io/jikgu-pay/refund.html">환불 규정</a> · <a href="https://cfw2100.github.io/jikgu-pay/privacy.html"><b>개인정보처리방침</b></a></p>
+   <p><a href="member/refund.html">환불 규정</a> · <a href="member/privacy.html"><b>개인정보처리방침</b></a></p>
   </div>
  </div>
 </footer>
@@ -569,6 +572,17 @@ document.querySelectorAll('#ad,.sfpair video').forEach(function(v){
  document.addEventListener('fullscreenchange',out);document.addEventListener('webkitfullscreenchange',out);v.addEventListener('webkitendfullscreen',out);
 });
 var n=document.createElement('style');n.textContent='.sfpair video,#ad{touch-action:manipulation}';document.head.appendChild(n);
+})();</script>
+<script>/* 로그인 표시 (잭 2026-12-13): 계정 페이지(member/)에서 로그인하면 맨 위에 '○○님' + 로그아웃 */
+(function(){var K="sb-efuaaprzqsbxgphiblex-auth-token",a=document.querySelector(".top .login");if(!a)return;var s=null;
+try{s=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+if(!s||!s.user||!s.user.email)return;
+var show=function(n){a.textContent="👤 "+n+"님"};show(s.user.email.split("@")[0]);
+a.classList.add("on");a.title=s.user.email+" 로 로그인됨 · 내 계정 열기";a.href="member/account.html";
+var o=document.createElement("a");o.href="#";o.className="logout";o.textContent="로그아웃";
+o.onclick=function(e){e.preventDefault();localStorage.removeItem(K);location.reload()};a.after(o);
+fetch("https://efuaaprzqsbxgphiblex.supabase.co/functions/v1/pay",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+s.access_token},body:JSON.stringify({action:"acct_get"})})
+.then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.customer&&j.customer.company)show(j.customer.company)}).catch(function(){});
 })();</script>
 </body>
 </html>
