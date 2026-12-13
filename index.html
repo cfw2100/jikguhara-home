@@ -47,6 +47,13 @@ p{margin:0}
 .top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--soft);font-weight:500}
 .top nav a:hover{color:var(--ink);background:var(--card)}
 .top .btn{min-height:42px;padding:0 16px}
+.top .login{margin-left:-8px}
+.paybtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.paybtns .btn{flex:1 1 140px}
+.paybtns .btn.sub{color:#1a2f5a;border-color:#1a2f5a}
+.paynote{margin-top:10px;font-size:14px;color:#33445f}
+.paynote a{color:inherit;font-weight:700}
+footer .biz a{color:inherit}
 /* 첫 화면 */
 .hero{padding-bottom:0;background:radial-gradient(ellipse 70% 60% at 70% 100%,#1b4a73 0,transparent 70%),var(--bg)}
 .hero .wrap{display:grid;gap:36px}
@@ -198,6 +205,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .top nav{display:none}
  .top .btn{margin-left:auto}
+ .top .login+.btn{margin-left:0}
 }
 @media(max-width:600px){
  .grid3,.safe,.pair{grid-template-columns:minmax(0,1fr)}
@@ -218,6 +226,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
   <nav aria-label="메뉴">
    <a href="#home" id="navTour">둘러보기</a><a href="#flow">사용 순서</a><a href="#features">기능</a><a href="#ugg-app">어그 재고앱</a><a href="#results">결과물</a><a href="#faq">자주 묻는 질문</a><a href="#join">상담</a>
   </nav>
+  <a class="btn sub login" href="https://cfw2100.github.io/jikgu-pay/account.html">로그인</a>
   <a class="btn main" href="#join">상담하기</a>
  </div>
 </header>
@@ -229,6 +238,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
     <h1>해외 직구 상품 등록,<br><span>엑셀 하나로</span> 한 번에 끝</h1>
     <div class="cta">
      <a class="btn main" href="#join">카카오로 상담하기</a>
+     <a class="btn sub" href="https://cfw2100.github.io/jikgu-pay/download.html">무료 체험</a>
      <button class="btn sub" type="button" id="tourOpen">둘러보기</button>
     </div>
    </div>
@@ -456,6 +466,8 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    </div>
    <div class="qr">카카오 채널 승인이 끝나면 이 자리에 QR 코드를 넣어요</div>
    <p class="price">이용료·분양 안내는 상담으로 알려 드려요.</p>
+   <div class="paybtns"><a class="btn main" href="https://cfw2100.github.io/jikgu-pay/account.html#to=plans">구독하기</a><a class="btn sub" href="https://cfw2100.github.io/jikgu-pay/download.html">무료 체험</a></div>
+   <p class="paynote">이미 구독했어요 → <a href="https://cfw2100.github.io/jikgu-pay/account.html#to=download">정식판 받기</a></p>
   </div>
  </div>
 </section>
@@ -468,6 +480,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <p>통신판매업 신고 제2021-대구북구-0818호</p>
    <p>대구광역시 북구 연경중앙로 11, 112동 905호</p>
    <p>상담 카카오톡 채널 '직구하라' · © 2026 직구하라</p>
+   <p><a href="https://cfw2100.github.io/jikgu-pay/refund.html">환불 규정</a> · <a href="https://cfw2100.github.io/jikgu-pay/privacy.html"><b>개인정보처리방침</b></a></p>
   </div>
  </div>
 </footer>
