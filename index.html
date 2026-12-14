@@ -176,6 +176,17 @@ footer img{height:40px;width:auto}
 .sync-r .arr{color:var(--lime);font-size:22px;line-height:1}
 .sync-r .zero{margin:10px 0 0;font-family:"Gothic A1",sans-serif;font-weight:900;font-size:24px;color:var(--ink)}
 .sync-r .zero em{font-style:normal;color:var(--lime);font-size:34px}
+/* 동기화 칸: 왼쪽 휴대폰 광고영상, 오른쪽 글+흐름 (잭 2026-12-14) */
+.sync.has-v{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:34px}
+.sync-v{display:flex;justify-content:center}
+.sync .phone{position:relative;right:auto;bottom:auto;margin:0;width:clamp(220px,24vw,290px)}
+.sync.has-v .sync-r{flex-direction:row;align-items:stretch;flex-wrap:wrap;margin-top:18px;gap:6px}
+.sync.has-v .sync-r .node{flex:1 1 0;min-width:0;padding:10px 8px}
+.sync.has-v .sync-r .node b{font-size:15px}
+.sync.has-v .sync-r .arr{align-self:center;transform:rotate(-90deg)}
+.sync.has-v .sync-r .zero{flex-basis:100%}
+@media(max-width:900px){.sync.has-v{grid-template-columns:1fr}.sync .phone{width:min(260px,72%);margin:0 auto}}
+@media(max-width:600px){.sync.has-v .sync-r{flex-direction:column}.sync.has-v .sync-r .arr{transform:none}}
 @media(max-width:900px){.ugg-pros{grid-template-columns:1fr 1fr}.ugg-shots{grid-template-columns:1fr 1fr}.sync{grid-template-columns:1fr}}
 @media(max-width:600px){.ugg-pros{grid-template-columns:1fr}.ugg-shots img{max-height:360px}.sync{padding:20px}}
 /* 둘러보기 */
@@ -355,20 +366,26 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <figure><img src="img/ugg_app_inbox.jpg" alt="받은 알림 화면: 입고됐어요 알림" width="780" height="1000" loading="lazy"><figcaption><b>받은 알림</b>입고 소식이 휴대폰으로</figcaption></figure>
   </div>
 
-  <div class="sync">
+  <div class="sync has-v">
+   <div class="sync-v">
+    <div class="phone">
+     <video id="adUgg" src="img/ad_ugg.mp4" poster="img/ad_ugg_poster.jpg" muted loop playsinline preload="none" aria-label="어그 재고 자동 동기화 광고영상"></video>
+     <button class="sound" id="soundUgg" type="button">소리 켜고 보기</button>
+    </div>
+   </div>
    <div class="sync-l">
     <span class="tag">직구하라 프로그램 · 유료</span>
     <h3>내 쇼핑몰 어그 재고까지 <em>자동 동기화</em></h3>
     <p>본사 재고가 바뀌면 내 스마트스토어 옵션 재고를 매일 밤 자동으로 맞춰요. 본사에서 품절된 사이즈는 내 몰에서도 0으로 바뀌어서, 팔고 나서 "재고 없어요" 취소할 일이 없어요.</p>
     <ul><li>매일 밤 12시 자동, 원할 땐 지금 바로 맞추기</li><li>색상·사이즈 옵션을 본사 재고와 자동으로 짝 맞춤</li><li>안전재고(본사 재고 − N개)·최대 표시 수량 설정</li><li>바꾸기 전 자동 백업, 같은 화면에서 되돌리기</li></ul>
-   </div>
-   <div class="sync-r" aria-label="본사 재고가 직구하라를 거쳐 내 판매몰 재고로 반영되는 흐름">
+    <div class="sync-r" aria-label="본사 재고가 직구하라를 거쳐 내 판매몰 재고로 반영되는 흐름">
     <div class="node">🏭<b>어그 본사 재고</b><small>호주·중국 창고</small></div>
     <div class="arr">↓</div>
     <div class="node mid">🔄<b>직구하라</b><small>옵션 짝 맞추기 · 안전재고</small></div>
     <div class="arr">↓</div>
     <div class="node">🛍️<b>내 스마트스토어</b><small>옵션 재고 자동 반영</small></div>
     <p class="zero">품절취소 걱정 <em>0%</em></p>
+   </div>
    </div>
   </div>
  </div>
@@ -551,6 +568,21 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
   }catch(e){v.muted=true;b.textContent='소리 켜고 보기';}
  });
 }
+{/* 동기화 칸 광고영상: 화면에 보일 때만 소리 없이 반복 재생, 버튼으로 소리 (잭 2026-12-14) */
+ const v=document.getElementById('adUgg'),b=document.getElementById('soundUgg'),h=document.getElementById('ad'),hb=document.getElementById('sound');
+ if(v){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.35});
+  io.observe(v);
+  b.addEventListener('click',async()=>{
+   try{
+    v.muted=!v.muted;
+    if(!v.muted){if(h&&!h.muted){h.muted=true;hb.textContent='소리 켜고 보기';}v.currentTime=0;await v.play();}
+    b.textContent=v.muted?'소리 켜고 보기':'소리 끄기';
+   }catch(e){v.muted=true;b.textContent='소리 켜고 보기';}
+  });
+  if(hb)hb.addEventListener('click',()=>{if(h&&!h.muted&&!v.muted){v.muted=true;b.textContent='소리 켜고 보기';}});
+ }
+}
 </script>
 <script>
 (function(){var b=document.querySelectorAll('.cnkr-s'),busy=0;b.forEach(function(x,i){x.addEventListener('scroll',function(){if(busy)return;busy=1;var o=b[1-i],r=x.scrollTop/(x.scrollHeight-x.clientHeight||1);o.scrollTop=r*(o.scrollHeight-o.clientHeight);requestAnimationFrame(function(){busy=0})})})})();
@@ -563,19 +595,19 @@ vs.forEach(function(v){var b=v.parentNode.querySelector('.sfsnd');
  v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})})})();</script>
 <script>/* 휴대폰: 영상을 누르면 전체 화면으로 크게, 소리 켜고 재생 */
 (function(){if(!matchMedia('(max-width:700px),(pointer:coarse)').matches)return;
-document.querySelectorAll('#ad,.sfpair video').forEach(function(v){
+document.querySelectorAll('#ad,#adUgg,.sfpair video').forEach(function(v){var lp=(v.id==='ad'||v.id==='adUgg');
  v.removeAttribute('controls');v.style.cursor='pointer';
  v.addEventListener('click',function(e){e.preventDefault();
-  document.querySelectorAll('video').forEach(function(o){if(o!==v&&o.id!=='ad')o.pause()});
-  v.muted=false;if(v.id!=='ad')v.currentTime=v.currentTime||0;var pr=v.play();
+  document.querySelectorAll('video').forEach(function(o){if(o!==v&&o.id!=='ad'&&o.id!=='adUgg')o.pause()});
+  v.muted=false;if(!lp)v.currentTime=v.currentTime||0;var pr=v.play();
   if(v.requestFullscreen)v.requestFullscreen().catch(function(){});
   else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
   else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();
   v.setAttribute('controls','')});
- function out(){if(!document.fullscreenElement&&!document.webkitFullscreenElement){v.removeAttribute('controls');if(v.id==='ad'){v.muted=true;v.play()}else{v.muted=true;v.pause()}if(window.dispatchEvent)v.dispatchEvent(new Event('volumechange'))}}
+ function out(){if(!document.fullscreenElement&&!document.webkitFullscreenElement){v.removeAttribute('controls');if(lp){v.muted=true;v.play()}else{v.muted=true;v.pause()}if(window.dispatchEvent)v.dispatchEvent(new Event('volumechange'))}}
  document.addEventListener('fullscreenchange',out);document.addEventListener('webkitfullscreenchange',out);v.addEventListener('webkitendfullscreen',out);
 });
-var n=document.createElement('style');n.textContent='.sfpair video,#ad{touch-action:manipulation}';document.head.appendChild(n);
+var n=document.createElement('style');n.textContent='.sfpair video,#ad,#adUgg{touch-action:manipulation}';document.head.appendChild(n);
 })();</script>
 <script>/* 로그인 표시 (잭 2026-12-13): 계정 페이지(member/)에서 로그인하면 맨 위에 '○○님' + 로그아웃 */
 (function(){var K="sb-efuaaprzqsbxgphiblex-auth-token",a=document.querySelector(".top .login");if(!a)return;var s=null;
