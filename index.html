@@ -146,14 +146,15 @@ footer img{height:40px;width:auto}
 .ba figcaption{padding:14px 18px 18px;font-weight:700;font-size:17px}
 .ba figcaption span{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:99px;background:var(--lime);color:var(--lime-ink);font-size:13px;vertical-align:2px}
 @media(max-width:700px){.ba{grid-template-columns:minmax(0,1fr)}}
-.cnkr{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cnkr{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);flex:1;display:flex;flex-direction:column}
 .cnkr-h{font-weight:700;font-size:16px;margin:0 0 12px}
 .cnkr-h span{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:99px;background:var(--lime);color:var(--lime-ink);font-size:12px;vertical-align:2px}
-.cnkr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnkr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.cnkr-row>div{display:flex;flex-direction:column;min-height:0}
 .cnkr-row em{display:block;font-style:normal;font-size:13px;color:#c9d3e6;margin-bottom:6px}
 .cnkr-row em.kr{color:var(--lime)}
 .cnkr-row>div>img{width:100%;height:auto;border-radius:10px;margin-bottom:8px}
-.cnkr-s{height:300px}
+.cnkr-s{height:auto;flex:1 1 300px;min-height:300px}   /* 오른쪽 칸 높이에 맞춰 늘어남 */
 .cnkr-n{font-size:13px;color:#9fb0cc;margin:10px 0 0}
 .sfpair{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;align-items:start}
 .sfpair video{width:100%;max-height:300px;border-radius:10px;background:#000}
@@ -235,6 +236,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  .stage{padding-right:0;padding-bottom:20px}
  .phone{position:relative;right:auto;bottom:auto;width:min(260px,72%);margin:-60px auto 0}
  .scrollpic{height:440px}
+ .cnkr-s{flex:none;height:300px}
  .top img{height:36px}
 }
 /* 숫자 박스 · 운영자 이야기 · 안심 기능 · 준비물 (잭 2026-12-14) */
@@ -513,7 +515,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
     </div>
     <figure>
      <img src="img/res_banner.jpg" alt="링크 하나, 딸각! 해외·국내 도매 상품소싱을 한 번에 라는 문구의 홍보 배너" width="1400" height="747" loading="lazy">
-     <img class="pccimg" src="img/res_customs.jpg" alt="주문 관리 — 주문건 개인통관부호 자동 검증 예시 화면: 받는 분 정보와 통관부호가 OOO로 가려져 있고, '관세청 확인 ✔ 모두 맞아요' 초록 칸과 항목별 맞음 표. 틀린 부호 때문에 생기는 배송 지연을 발송 전에 막아요" width="1396" height="1254" loading="lazy">
+     <img class="pccimg" src="img/res_customs.jpg" alt="주문 통관부호, 자동 검증! 틀린 부호로 생기는 배송 지연을 발송 전에 막아요 — 관세청 UNI-PASS로 통관부호·이름·전화번호·우편번호를 확인하는 주문 화면 예시(개인정보는 OOO로 가림)와 휴대폰을 든 모델의 광고 배너" width="1400" height="747" loading="lazy">
      <figcaption><b>홍보 배너</b>스토어 대문과 이벤트에 쓰는 배너</figcaption>
      <div class="bnmore"><img src="img/bn_7.jpg" alt="직구하라 브랜드 대표 배너" width="1000" height="330" loading="lazy"><img src="img/bn_8.jpg" alt="일상 쇼핑몰 감성 배너" width="1000" height="330" loading="lazy"><img src="img/bn_1.jpg" alt="2027 시즌 신상 양털신발 브랜드 배너" width="1000" height="330" loading="lazy"><img src="img/bn_2.jpg" alt="뉴질랜드 건강식품 브랜드 모음 배너" width="1000" height="330" loading="lazy"></div>
     </figure>
@@ -568,6 +570,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <div class="card">
     <h3>📦 주문·송장 관리</h3>
     <p>스마트스토어·쿠팡 주문을 한 화면에서 보고, 새 주문은 소리로 알려요. 발주확인과 송장 입력·발송처리도 같은 화면에서 해요.</p>
+    <p><b>⏰ 자동 발송지연</b>: 해외 본사 송장이 늦게 나와도 걱정 없어요. 스마트스토어는 결제 후 정한 날이 지나도 송장이 없으면 발송지연 처리를 자동으로 해서 발송 페널티를 막아요. 쿠팡은 발송기한이 가까운 주문을 미리 알려 드려요.</p>
    </div>
    <div class="card">
     <h3>🔗 쿠팡·카페24 연동 범위</h3>
@@ -611,6 +614,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <details><summary>어떤 컴퓨터에서 쓰나요?</summary><p>Windows PC에 설치해서 써요. 이용권 하나에 PC 1대이고, PC를 바꾸면 30일에 한 번 직접 옮길 수 있어요.</p></details>
    <details><summary>코인은 무엇인가요?</summary><p>AI 영상처럼 비용이 드는 기능에 쓰는 충전금이에요. 1코인은 100원(부가세 별도)이고, 충전할 때 부가세 10%가 더해져 결제돼요(예: 10,000원 충전 = 11,000원 결제). 또 실패한 작업은 코인을 돌려 드려요.</p></details>
    <details><summary>프로그램이 모은 사진, 그대로 써도 되나요?</summary><p><b>이미지 사용 권리는 판매자가 확인해야 합니다.</b> 공급처가 준 사진이나 인터넷에서 찾은 사진은 올리기 전에 사용해도 되는 사진인지 꼭 확인해 주세요.</p></details>
+   <details><summary>해외 송장이 5~7일 걸리는데 발송 페널티는요?</summary><p>스마트스토어는 <b>자동 발송지연</b>을 켜 두면, 결제 후 송장이 없는 주문의 발송기한을 네이버 규정 안에서 자동으로 늘려 줘요. 늘린 기한 안에 보내면 페널티가 없어요. 쿠팡은 상품의 출고 기간을 넉넉히 잡아 올리고, 기한이 가까운 주문을 미리 알려 드려요.</p></details>
    <details><summary>내 스토어 정보가 다른 사람에게 보이나요?</summary><p>아니요. 상품 자료와 스토어 연결 키는 사장님 PC에만 저장돼요.</p></details>
    <details><summary>이용료는 얼마인가요?</summary><p>이용료(구독료)는 <b>부가세 별도</b> 금액이에요. 결제할 때 부가세 10%가 더해지고, 카드 영수증으로 세금 증빙(매입세액공제)을 받을 수 있어요. 자세한 금액은 카카오 채널로 상담해 주시면 안내해 드려요.</p></details>
   </div>
