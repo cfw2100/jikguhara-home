@@ -259,6 +259,21 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 .trust .card p{font-size:15px}
 .trust .card a{color:var(--lime);font-weight:700}
+.dly{position:relative;overflow:hidden;border:2px solid #ff9f1c;background:linear-gradient(135deg,#1a2a4f 0%,#2a1d3f 55%,#3d1f1f 100%)}
+.dly>*{position:relative;z-index:1}
+.dly .dly-slash{position:absolute;inset:-40% -60%;z-index:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,159,28,.13) 46px 62px,transparent 62px 120px);animation:dlySlide 6s linear infinite}
+@keyframes dlySlide{from{transform:translateX(0)}to{transform:translateX(130px)}}
+.dly .dly-tag{display:inline-block;background:#ff9f1c;color:#2a1600;font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px;animation:dlyPulse 1.6s ease-in-out infinite}
+@keyframes dlyPulse{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(255,159,28,.18)}}
+.dly h3{margin-top:10px;line-height:1.3}.dly h3 em{font-style:normal;color:#ffb547}
+.dly .dly-big{font-size:16px;color:var(--ink);margin:10px 0 12px;line-height:1.55}.dly .dly-big b{color:var(--lime)}
+.dly .dly-line{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 12px;font-size:12px;text-align:center}
+.dly .dly-line li{flex:1;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 2px;color:var(--soft);opacity:.35;animation:dlyStep 6s infinite}
+.dly .dly-line li:nth-child(2){animation-delay:1.2s}.dly .dly-line li:nth-child(3){animation-delay:2.4s}.dly .dly-line li:nth-child(4){animation-delay:3.6s}
+.dly .dly-line li.hot{color:#ffcf8a;font-weight:700}
+@keyframes dlyStep{0%,10%{opacity:.35}18%,85%{opacity:1;background:rgba(255,159,28,.22)}100%{opacity:.35}}
+.trust .dly .dly-sm{font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.dly .dly-slash,.dly .dly-tag,.dly .dly-line li{animation:none;opacity:1}}
 .trust .customs{grid-column:1/-1;border:2px solid var(--lime);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .trust .customs h3 small{display:block;font-size:.72em;font-weight:600;color:var(--lime);margin-top:6px}
 .pccimg{display:block;width:100%;height:auto;margin:14px 0 16px;border-radius:14px}
@@ -555,11 +570,14 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <div class="card">
     <h3>📦 주문·송장 관리</h3>
     <p>스마트스토어·쿠팡 주문을 한 화면에서 보고, 새 주문은 소리로 알려요. 발주확인과 송장 입력·발송처리도 같은 화면에서 해요.</p>
-    <p><b>⏰ 자동 발송지연</b>: 해외 본사 송장이 늦게 나와도 걱정 없어요. 스마트스토어는 결제 후 정한 날이 지나도 송장이 없으면 발송지연 처리를 자동으로 해서 발송 페널티를 막아요. 쿠팡은 발송기한이 가까운 주문을 미리 알려 드려요.</p>
    </div>
-   <div class="card">
-    <h3>🔗 쿠팡·카페24 연동 범위</h3>
-    <p><b>쿠팡</b>: 상품 등록(임시저장)·상품 조회·주문·송장. <b>카페24</b>: 스마트스토어 상품을 카페24로 가져오기, 재고 자동 맞추기. 카페24 주문·송장 관리는 아직 없어요.</p>
+   <div class="card dly" aria-label="발송지연 페널티 자동 방지">
+    <div class="dly-slash" aria-hidden="true"></div>
+    <span class="dly-tag">NEW · 자동</span>
+    <h3>⏰ 발송지연 페널티<br><em>자동 방지 시스템</em></h3>
+    <p class="dly-big">송장 입력 마감 <b>1일 전</b>,<br>직구하라가 <b>자동으로 발송지연 처리</b></p>
+    <ol class="dly-line" aria-hidden="true"><li>결제</li><li>송장 대기</li><li class="hot">마감 1일 전<br>⏰ 자동 처리</li><li>기한 연장 ✔</li></ol>
+    <p class="dly-sm">해외 본사 송장이 5~7일 늦게 나와도 페널티를 미리 막아요. 스마트스토어 주문에 적용(설정에서 켜기), 쿠팡은 기한이 가까운 주문을 미리 알려 드려요.</p>
    </div>
    <div class="card">
     <h3>↩️ 환불 규정</h3>
@@ -568,6 +586,10 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <div class="card">
     <h3>🎁 체험판 범위</h3>
     <p>PC 1대에서 7일 무료. 상품 일괄등록은 미리보기까지 되고, 몰에 한 번에 올리기·대량등록 파일 만들기는 정식판에서 열려요. 단일 상품 등록은 체험 중에도 써요.</p>
+   </div>
+   <div class="card">
+    <h3>🔗 쿠팡·카페24 연동 범위</h3>
+    <p><b>쿠팡</b>: 상품 등록(임시저장)·상품 조회·주문·송장. <b>카페24</b>: 스마트스토어 상품을 카페24로 가져오기, 재고 자동 맞추기. 카페24 주문·송장 관리는 아직 없어요.</p>
    </div>
   </div>
  </div>
