@@ -257,6 +257,18 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 .trust .card p{font-size:15px}
 .trust .card a{color:var(--lime);font-weight:700}
+.trust .customs{grid-column:1/-1;border:2px solid var(--lime);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.trust .customs h3 small{display:block;font-size:.72em;font-weight:600;color:var(--lime);margin-top:6px}
+.pccimg{display:block;width:100%;height:auto;margin:14px 0 16px;border-radius:14px}
+.pccres{margin:14px 0 16px;background:var(--card);border:2px solid var(--lime);border-radius:14px;padding:14px}
+.pccres img{width:100%;height:auto;border-radius:10px;display:block}
+.pcc-h{margin:0 0 10px;font-weight:800;font-size:17px}.pcc-h span{display:inline-block;background:var(--lime);color:var(--lime-ink);border-radius:999px;padding:2px 10px;font-size:13px;margin-right:8px}
+.pcc-n{margin:10px 0 0;font-size:14px;color:var(--soft);line-height:1.6}
+.trust .customs figure{margin:0}.trust .customs figure img{width:100%;height:auto;border-radius:12px;display:block}
+.trust .customs figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+@media(max-width:900px){.trust .customs{grid-template-columns:minmax(0,1fr)}}
+.trust .customs ul{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.7}
+.trust .customs .ok{color:var(--lime)}.trust .customs .ng{color:#ff7a7a}
 .ready{background:var(--bg2)}
 .prep{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:p}
 .prep li{counter-increment:p;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;color:var(--soft);font-size:15px}
@@ -501,8 +513,9 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
     </div>
     <figure>
      <img src="img/res_banner.jpg" alt="링크 하나, 딸각! 해외·국내 도매 상품소싱을 한 번에 라는 문구의 홍보 배너" width="1400" height="747" loading="lazy">
+     <img class="pccimg" src="img/res_customs.jpg" alt="주문 관리 — 주문건 개인통관부호 자동 검증 예시 화면: 받는 분 정보와 통관부호가 OOO로 가려져 있고, '관세청 확인 ✔ 모두 맞아요' 초록 칸과 항목별 맞음 표. 틀린 부호 때문에 생기는 배송 지연을 발송 전에 막아요" width="1396" height="1254" loading="lazy">
      <figcaption><b>홍보 배너</b>스토어 대문과 이벤트에 쓰는 배너</figcaption>
-     <div class="bnmore"><img src="img/bn_7.jpg" alt="직구하라 브랜드 대표 배너" width="1000" height="330" loading="lazy"><img src="img/bn_8.jpg" alt="일상 쇼핑몰 감성 배너" width="1000" height="330" loading="lazy"><img src="img/bn_1.jpg" alt="2027 시즌 신상 양털신발 브랜드 배너" width="1000" height="330" loading="lazy"><img src="img/bn_2.jpg" alt="뉴질랜드 건강식품 브랜드 모음 배너" width="1000" height="330" loading="lazy"><img src="img/bn_3.jpg" alt="뉴질랜드 건강식품 브랜드 프리미엄 배너" width="1000" height="330" loading="lazy"><img src="img/bn_4.jpg" alt="호주 면세점 건강식품 브랜드 배너" width="1000" height="330" loading="lazy"><img src="img/bn_5.jpg" alt="호주·뉴질랜드 건강식품 브랜드 배너" width="1000" height="330" loading="lazy"><img src="img/bn_6.jpg" alt="건강식품 브랜드 할인 행사 배너" width="1000" height="330" loading="lazy"></div>
+     <div class="bnmore"><img src="img/bn_7.jpg" alt="직구하라 브랜드 대표 배너" width="1000" height="330" loading="lazy"><img src="img/bn_8.jpg" alt="일상 쇼핑몰 감성 배너" width="1000" height="330" loading="lazy"><img src="img/bn_1.jpg" alt="2027 시즌 신상 양털신발 브랜드 배너" width="1000" height="330" loading="lazy"><img src="img/bn_2.jpg" alt="뉴질랜드 건강식품 브랜드 모음 배너" width="1000" height="330" loading="lazy"></div>
     </figure>
    </div>
   </div>
@@ -533,6 +546,21 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
   <span class="tag">안심하고 쓰는 기능</span>
   <h2>올린 뒤가 더 든든하게</h2>
   <div class="trust">
+   <div class="card customs">
+    <div>
+    <h3>🛃 주문건 개인통관부호 자동 검증<br><small>틀린 부호 때문에 생기는 배송 지연을 발송 전에 막아요</small></h3>
+    <p>주문의 개인통관고유부호를 관세청 UNI-PASS로 바로 확인해요. <b>부호·받는 분 이름·전화번호·우편번호</b>가 맞는지 주문마다 <b class="ok">✔</b> / <b class="ng">✖</b>로 보여 줘서, 잘못 적힌 부호를 발송 전에 찾아 고객에게 미리 다시 받을 수 있어요.</p>
+    <ul>
+     <li>개인정보는 화면에서만 쓰고 저장하지 않아요. 확인할 때 관세청에만 보내요.</li>
+     <li>관세청 UNI-PASS에서 무료 API 키를 내 이름으로 받아 <b>환경설정 › API연동관리 › 🛃 관세청 UNI-PASS</b>에 넣으면 시작돼요.</li>
+     <li>안심번호(050…)로 들어온 주문은 이름으로만 확인돼요.</li>
+    </ul>
+    </div>
+    <figure>
+     <img class="shot" src="img/scr_customs.jpg" alt="해외제품 주문 상세 화면 예시: 받는 분 정보와 통관부호가 OOO로 가려져 있고, '관세청 확인 ✔ 통관부호·이름·전화번호·주소(우편번호)가 모두 맞아요' 초록 칸과 항목별 맞음 표" width="1640" height="1224" loading="lazy">
+     <figcaption>예시 화면 · 개인정보는 OOO로 가렸어요</figcaption>
+    </figure>
+   </div>
    <div class="card">
     <h3>🛡️ 광고 심의 필터</h3>
     <p>상품명·검색 태그·상세 문구에서 과장 표현(최고·1위·100% 등), 질병 이름, 효능·효과 표현을 자동으로 빼요. 계정 제재 위험을 미리 줄여요.</p>
@@ -540,10 +568,6 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <div class="card">
     <h3>📦 주문·송장 관리</h3>
     <p>스마트스토어·쿠팡 주문을 한 화면에서 보고, 새 주문은 소리로 알려요. 발주확인과 송장 입력·발송처리도 같은 화면에서 해요.</p>
-   </div>
-   <div class="card">
-    <h3>🛃 통관부호 확인</h3>
-    <p>주문의 개인통관고유부호를 관세청 UNI-PASS로 확인해, 받는 분 이름·전화번호와 맞는지 알려 줘요. (관세청에서 받은 API 키가 필요해요)</p>
    </div>
    <div class="card">
     <h3>🔗 쿠팡·카페24 연동 범위</h3>
