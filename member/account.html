@@ -553,6 +553,8 @@ async function boot() {
     try { ME = await api("acct_get"); } catch { /* 아래 화면에서 다시 */ }
     accountView(); flash(r.msg, !r.ok); return;
   }
+  // 홈페이지 '로그인 먼저' 화면에서 왔으면 로그인(가입) 뒤 홈페이지로 돌려보냄
+  if (hash.get("back") === "home" && /\/member\/[^/]*$/.test(location.pathname)) return location.replace(location.pathname.replace(/member\/[^/]*$/, ""));
   // 🧪 시범 운영 중: 결제한 이용권이 없으면 신청 → 승인 → 설치 화면 (구독 화면을 일부러 연 경우만 빼고)
   if (ME.pilot && ME.pilot.mode && !(ME.license && ME.license.paid) && !wantPlans) return pilotView();
   if (!ME.ready) { app.innerHTML = `<div class="card"><h1>준비 중이에요</h1><p class="sub">가입이 곧 열려요. 판매자(직구하라)에게 문의해 주세요.</p></div>`; return; }

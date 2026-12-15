@@ -140,6 +140,12 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 footer img{height:40px;width:auto}
 .biz p{margin:2px 0;font-size:13px}
 .draft{background:#ffe08a;color:#3b2a00;text-align:center;font-size:14px;padding:8px 16px;font-weight:500}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.ba figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba img{width:100%;height:auto}
+.ba figcaption{padding:14px 18px 18px;font-weight:700;font-size:17px}
+.ba figcaption span{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:99px;background:var(--lime);color:var(--lime-ink);font-size:13px;vertical-align:2px}
+@media(max-width:700px){.ba{grid-template-columns:minmax(0,1fr)}}
 .cnkr{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .cnkr-h{font-weight:700;font-size:16px;margin:0 0 12px}
 .cnkr-h span{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:99px;background:var(--lime);color:var(--lime-ink);font-size:12px;vertical-align:2px}
@@ -231,16 +237,43 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  .scrollpic{height:440px}
  .top img{height:36px}
 }
+/* 숫자 박스 · 운영자 이야기 · 안심 기능 · 준비물 (잭 2026-12-14) */
+.num{padding-block:clamp(36px,5vw,56px)}
+.numbox{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:18px 28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.numbox .big{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:clamp(24px,3vw,34px);line-height:1.25}
+.numbox .big em{font-style:normal;white-space:nowrap;color:var(--lime);font-size:1.35em}
+.numbox .big small{display:block;font-size:15px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.numbox .vs{color:var(--soft);font-weight:700}
+.numbox .slow{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:clamp(18px,2vw,22px);color:var(--soft)}
+.numbox .slow small{display:block;font-size:14px;font-weight:500}
+.numbox .fine{grid-column:1/-1;font-size:13px;color:#9fb0cc;margin:0}
+.story{background:var(--bg2)}
+.story .wrap{max-width:780px}
+.story .tag,.ready .tag,#trust .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--lime);margin-bottom:10px}
+.story h2 em{font-style:normal;color:var(--lime)}
+.story .body{margin-top:26px;display:grid;gap:16px;font-size:17px;line-height:1.85;color:var(--soft)}
+.story .body b{color:var(--ink)}
+.story .end{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,28px);color:var(--ink);border-left:5px solid var(--lime);padding-left:16px;margin-top:8px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.trust .card p{font-size:15px}
+.trust .card a{color:var(--lime);font-weight:700}
+.ready{background:var(--bg2)}
+.prep{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:p}
+.prep li{counter-increment:p;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;color:var(--soft);font-size:15px}
+.prep li::before{content:counter(p);position:absolute;left:16px;top:16px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--lime-ink);font:900 15px "Gothic A1",sans-serif}
+.prep b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+@media(max-width:900px){.numbox{grid-template-columns:minmax(0,1fr)}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.trust,.prep{grid-template-columns:minmax(0,1fr)}.story .body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
-</head>
+<script src="member/gate.js"></script></head>
 <body>
 
 <header class="top">
  <div class="wrap">
   <a href="#home" aria-label="직구하라 처음으로"><img src="img/logo.png" alt="직구하라 — 고민하지 말고, 쉽게 판매하라!"></a>
   <nav aria-label="메뉴">
-   <a href="#home" id="navTour">둘러보기</a><a href="#flow">사용 순서</a><a href="#features">기능</a><a href="#ugg-app">어그 재고앱</a><a href="#results">결과물</a><a href="#faq">자주 묻는 질문</a><a href="#join">상담</a>
+   <a href="#home" id="navTour">둘러보기</a><a href="#before-after">결과 보기</a><a href="#flow">사용 순서</a><a href="#features">기능</a><a href="#ugg-app">어그 재고앱</a><a href="#results">결과물</a><a href="#faq">자주 묻는 질문</a><a href="member/plans.html" target="_blank" rel="noopener">구독료안내</a><a href="#join">상담</a>
   </nav>
   <a class="btn sub login" href="member/account.html">로그인</a>
   <a class="btn main" href="#join">상담하기</a>
@@ -273,6 +306,33 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  </div>
 </section>
 
+<section class="band num" aria-label="등록 시간">
+ <div class="wrap">
+  <div class="numbox">
+   <p class="big"><small>상품 10개 기준</small>검수에서 스토어 개시까지 <em>약 30분</em></p>
+   <span class="vs">vs</span>
+   <p class="slow">직접 하면 하루 2~3개<small>대표 이미지·상세페이지를 하나하나 만들 때</small></p>
+   <p class="fine">직구하라 자체 시험 기준이며 PC·인터넷·AI 환경에 따라 달라질 수 있습니다.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="wrap">
+  <span class="tag">운영자 이야기</span>
+  <h2>3년 동안 <em>300개</em>도 못 올렸던 셀러가 만들었습니다</h2>
+  <div class="body">
+   <p>저는 스마트스토어를 시작할 때, 좋은 상품만 있으면 팔 수 있다고 믿었습니다.</p>
+   <p>그런데 상품을 올리는 일이 먼저 저를 막았습니다. 대표 이미지를 만들고, 상세페이지를 만들고, 이미지를 하나하나 맞추다 보면 하루가 지나갔습니다. 그렇게 올린 상품은 <b>하루 2~3개</b>였습니다.</p>
+   <p>컴퓨터를 잘 다루지 못했고, 시간도 넉넉하지 않았습니다. 대량으로 올리고 싶어도 방법을 몰랐습니다.</p>
+   <p>그렇게 3년이 흘렀습니다. 스토어 한 곳에 올린 상품이 <b>300개도 되지 않았습니다.</b> 팔 상품이 없어서가 아니라, 올릴 힘이 없어서 제 스토어에는 제대로 된 상품을 진열하지 못했습니다.</p>
+   <p>그때의 저 같은 분이 지금도 계실 겁니다.</p>
+   <p>그래서 그때 가장 힘들었던 일을 하나도 빼지 않고 직구하라에 담았습니다. 이제 도매처에서 받은 제품 리스트 파일 하나면, 제품명으로 카테고리를 자동 분류하고, 리스트의 사진 링크로 대표 이미지와 상세페이지까지 직구하라가 만들고, 사장님은 <b>확인만</b> 하시면 됩니다.</p>
+   <p class="end">저는 3년이 걸렸습니다. 사장님은 오늘 시작하세요.</p>
+  </div>
+ </div>
+</section>
+
 <section class="band flow" id="flow">
  <div class="wrap">
   <h2>리스트를 올리면, 판매 시작까지 6단계</h2>
@@ -287,6 +347,20 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  </div>
 </section>
 
+<section class="band" id="before-after">
+ <div class="wrap">
+  <h2>넣으면, 이렇게 나와요</h2>
+  <p class="lead" style="margin-top:12px">무엇을 넣든 원클릭. 결과만 확인하세요.</p>
+  <div class="ba">
+   <figure><img src="img/ba_1_photo.jpg" alt="책상 위에서 찍은 제품 사진이 깨끗한 대표사진과 휴대폰 상세페이지로 바뀐 모습" width="1400" height="933" loading="lazy"><figcaption><span>원클릭 등록</span>사진 한 장이 대표사진과 상세페이지로</figcaption></figure>
+   <figure><img src="img/ba_2_cnkr.jpg" alt="중국어 상세페이지가 깔끔한 한글 상세페이지로 바뀐 모습" width="1400" height="933" loading="lazy"><figcaption><span>해외소싱</span>중국어 상세가 한글 상세로, 자동번역</figcaption></figure>
+   <figure><img src="img/ba_3_short.jpg" alt="상품 사진 세 장이 모델이 가방을 든 휴대폰 쇼핑 숏폼 영상으로 바뀐 모습" width="1400" height="933" loading="lazy"><figcaption><span>숏폼 자동 제작</span>상품 사진이 쇼핑 숏폼 영상으로</figcaption></figure>
+   <figure><img src="img/ba_4_list.jpg" alt="엑셀 리스트 한 장이 노트북 화면의 상품 수십 개로 바뀌어 여러 몰로 나가는 모습" width="1400" height="933" loading="lazy"><figcaption><span>대량 등록</span>리스트 한 장이 상품 수십 개로, 내 몰 전체에</figcaption></figure>
+  </div>
+  <p class="note">이해를 돕기 위한 예시 그림이에요.</p>
+ </div>
+</section>
+
 <section class="band" id="features">
  <div class="wrap">
   <h2>초보 셀러가 제일 오래 걸리는 일을 대신해요</h2>
@@ -296,7 +370,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
     <span class="tag">상품 일괄등록</span>
     <h3>스타일 하나가 상품 하나, 색상·사이즈는 옵션으로</h3>
     <p class="lead">공급처에서 받은 리스트(스타일, 상품명, 사이즈, 색상, 가격, 이미지 링크)를 그대로 올리면 상품과 옵션을 자동으로 만들어요.</p>
-    <ul><li>사진을 내려받아 여백까지 맞춰 정리</li><li>예전에 올린 리스트를 다시 열어 이어서 작업</li><li>이미 등록한 상품은 빼고 새 상품만</li></ul>
+    <ul><li>제품명으로 카테고리를 자동 분류</li><li>사진을 내려받아 여백까지 맞춰 정리</li><li>예전에 올린 리스트를 다시 열어 이어서 작업</li><li>이미 등록한 상품은 빼고 새 상품만</li></ul>
    </div>
    <img class="shot" src="img/scr_bulk.jpg" alt="상품일괄등록 화면: 제품리스트 엑셀 올리기 칸과 상품 56개를 찾았다는 안내" width="1600" height="900" loading="lazy">
   </article>
@@ -454,6 +528,54 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
  </div>
 </section>
 
+<section class="band" id="trust">
+ <div class="wrap">
+  <span class="tag">안심하고 쓰는 기능</span>
+  <h2>올린 뒤가 더 든든하게</h2>
+  <div class="trust">
+   <div class="card">
+    <h3>🛡️ 광고 심의 필터</h3>
+    <p>상품명·검색 태그·상세 문구에서 과장 표현(최고·1위·100% 등), 질병 이름, 효능·효과 표현을 자동으로 빼요. 계정 제재 위험을 미리 줄여요.</p>
+   </div>
+   <div class="card">
+    <h3>📦 주문·송장 관리</h3>
+    <p>스마트스토어·쿠팡 주문을 한 화면에서 보고, 새 주문은 소리로 알려요. 발주확인과 송장 입력·발송처리도 같은 화면에서 해요.</p>
+   </div>
+   <div class="card">
+    <h3>🛃 통관부호 확인</h3>
+    <p>주문의 개인통관고유부호를 관세청 UNI-PASS로 확인해, 받는 분 이름·전화번호와 맞는지 알려 줘요. (관세청에서 받은 API 키가 필요해요)</p>
+   </div>
+   <div class="card">
+    <h3>🔗 쿠팡·카페24 연동 범위</h3>
+    <p><b>쿠팡</b>: 상품 등록(임시저장)·상품 조회·주문·송장. <b>카페24</b>: 스마트스토어 상품을 카페24로 가져오기, 재고 자동 맞추기. 카페24 주문·송장 관리는 아직 없어요.</p>
+   </div>
+   <div class="card">
+    <h3>↩️ 환불 규정</h3>
+    <p>결제 후 7일 안이고 프로그램에 처음 로그인하기 전이면, 내 계정에서 바로 전액 환불돼요. <a href="member/refund.html">환불 규정 보기</a></p>
+   </div>
+   <div class="card">
+    <h3>🎁 체험판 범위</h3>
+    <p>PC 1대에서 7일 무료. 상품 일괄등록은 미리보기까지 되고, 몰에 한 번에 올리기·대량등록 파일 만들기는 정식판에서 열려요. 단일 상품 등록은 체험 중에도 써요.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band ready" id="ready">
+ <div class="wrap">
+  <span class="tag">시작 전 준비물</span>
+  <h2>이것만 있으면 바로 시작해요</h2>
+  <ol class="prep">
+   <li><b>사업자등록번호</b>스마트스토어 판매자 정보와 같은 번호를 준비해 주세요.</li>
+   <li><b>네이버 커머스 API 키</b>커머스API센터에서 받아요. 내 PC의 공인 IP를 등록해야 해요.</li>
+   <li><b>스마트스토어 주소록에 해외 배송지</b>해외 출고지(예: 호주·뉴질랜드)를 주소록에 미리 등록해 두세요.</li>
+   <li><b>설치 파일 약 480MB</b>내려받을 공간과 인터넷이 필요해요. Windows PC용이에요.</li>
+   <li><b>처음 실행 때 Windows 보안 경고</b>파란 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]을 눌러요.</li>
+   <li><b>AI 기능</b>본인 ChatGPT 또는 Claude 구독을 연결해요. 없으면 직구하라 AI(코인)를 써요.</li>
+  </ol>
+ </div>
+</section>
+
 <section class="band results" id="faq">
  <div class="wrap faq">
   <div>
@@ -464,6 +586,7 @@ dialog.tour::backdrop{background:rgba(4,10,22,.78)}
    <details open><summary>처음 해 보는 초보도 쓸 수 있나요?</summary><p>네. 첫 화면의 따라하기 안내가 할 일을 하나씩 알려 줘요. 버튼 순서대로 누르면 등록까지 갈 수 있게 만들었어요.</p></details>
    <details><summary>어떤 컴퓨터에서 쓰나요?</summary><p>Windows PC에 설치해서 써요. 이용권 하나에 PC 1대이고, PC를 바꾸면 30일에 한 번 직접 옮길 수 있어요.</p></details>
    <details><summary>코인은 무엇인가요?</summary><p>AI 영상처럼 비용이 드는 기능에 쓰는 충전금이에요. 1코인은 100원(부가세 별도)이고, 충전할 때 부가세 10%가 더해져 결제돼요(예: 10,000원 충전 = 11,000원 결제). 또 실패한 작업은 코인을 돌려 드려요.</p></details>
+   <details><summary>프로그램이 모은 사진, 그대로 써도 되나요?</summary><p><b>이미지 사용 권리는 판매자가 확인해야 합니다.</b> 공급처가 준 사진이나 인터넷에서 찾은 사진은 올리기 전에 사용해도 되는 사진인지 꼭 확인해 주세요.</p></details>
    <details><summary>내 스토어 정보가 다른 사람에게 보이나요?</summary><p>아니요. 상품 자료와 스토어 연결 키는 사장님 PC에만 저장돼요.</p></details>
    <details><summary>이용료는 얼마인가요?</summary><p>이용료(구독료)는 <b>부가세 별도</b> 금액이에요. 결제할 때 부가세 10%가 더해지고, 카드 영수증으로 세금 증빙(매입세액공제)을 받을 수 있어요. 자세한 금액은 카카오 채널로 상담해 주시면 안내해 드려요.</p></details>
   </div>
