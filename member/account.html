@@ -211,10 +211,10 @@ function plansView(PL, logged) {
   <div class="card"><h2>구독 고르기</h2><div class="plans">${planCard(PL.year, pick === "year")}${planCard(PL.month, pick === "month")}</div>
     <div class="notice" style="margin-top:12px">✓ PC 1대 이용권 · 기간 동안 모든 기능과 업데이트<br>✓ 네이버·쿠팡·카페24 일괄 등록, 3단계 승인, 재고 맞추기<br>
       ✓ <b>카드 자동결제</b>: 카드를 한 번 등록하면 만료일마다 같은 카드로 결제돼요 (결제 전에 이메일로 알려 드려요)<br>
-      ✓ 언제든 해지 — 만료일까지 쓰기 또는 즉시 해지하고 남은 기간 환불 · 카드 영수증이 세금 증빙</div>
+      ✓ 언제든 해지 — 월구독은 만료일까지 쓰고 끝, 연구독은 남은 기간 환불도 가능 · 첫 결제는 할부 가능 · 카드 영수증이 세금 증빙</div>
     ${AI_FEE}
     <button class="wide" id="buy">이 구독으로 시작하기</button>
-    <p class="sub" style="margin-top:10px">첫 결제 후 7일 안이고 프로그램에 처음 로그인하기 전이면 전액 환불돼요. 그 밖에는 언제든 즉시 해지하면 <b>남은 기간을 날짜로 계산해 환불</b>해요(연구독은 쓴 달을 월 110,000원으로 계산). <a class="link" href="refund.html" target="_blank">환불 규정</a> · 먼저 7일 체험판으로 써 보세요.</p></div>`;
+    <p class="sub" style="margin-top:10px">첫 결제 후 7일 안이고 프로그램에 처음 로그인하기 전이면 전액 환불돼요. 월구독은 해지해도 환불 없이 만료일까지 쓰고, 연구독은 즉시 해지하면 <b>남은 기간을 환불</b>해요(쓴 달은 월 110,000원으로 계산). <a class="link" href="refund.html" target="_blank">환불 규정</a> · 먼저 7일 체험판으로 써 보세요.</p></div>`;
   app.querySelectorAll("input[name=cyc]").forEach((r) => (r.onchange = () => {
     pick = r.value; app.querySelectorAll(".plan").forEach((x) => x.classList.toggle("on", x.dataset.cyc === pick)); }));
   $("buy").onclick = () => {
@@ -227,8 +227,8 @@ function plansView(PL, logged) {
 // ───────────── 2. 가입 (구독 고르기 + 사업자 정보 + 사전 고지 동의 → 카드 등록 = 첫 결제)
 const AGREE = [
   ["terms", "이용계약서 전문을 읽었고 동의해요.", true],
-  ["norefund", "첫 결제 후 7일 안이고 프로그램에 처음 로그인하기 전이면 전액 환불되고, 그 밖에는 즉시 해지하면 남은 기간을 날짜로 계산해 환불받으며(연구독은 쓴 달을 할인 전 월 금액으로 계산) 바로 이용이 끝난다는 것을 확인했어요."],
-  ["autopay", "등록한 카드로 만료일마다 같은 구독료(부가세 포함)가 자동 결제되고, 결제 전에 이메일로 안내받으며, 해지하면 다음 결제가 되지 않는다는 것에 동의해요."],
+  ["norefund", "첫 결제 후 7일 안이고 프로그램에 처음 로그인하기 전이면 전액 환불되고, 그 밖에 월구독은 해지해도 환불 없이 만료일까지 쓰고, 연구독은 즉시 해지하면 쓴 달을 할인 전 월 금액으로 계산해 환불받는다는 것을 확인했어요."],
+  ["autopay", "등록한 카드로 만료일마다 같은 구독료(부가세 포함)가 자동 결제되고, 결제 전에 이메일로 안내받으며, 해지하면 등록 카드의 자동결제가 풀린다는 것에 동의해요."],
   ["privacy", "계약·결제를 위한 정보(상호·대표자·사업자번호·연락처·주소·이메일) 수집과 이용에 동의해요."],
 ];
 function signupView(pick) {
@@ -251,7 +251,7 @@ function signupView(pick) {
     <div class="notice">
       · <b>구독료는 부가세 별도</b>예요. 결제할 때 부가세 10%가 더해져요.<br>
       · <b>카드 자동결제:</b> 다음 단계에서 카드를 등록하면 바로 첫 결제가 되고 이용권이 나와요. 그 뒤로는 만료일마다 같은 카드로 자동 결제돼요. 연구독은 30일·7일 전, 월구독은 3일 전에 이메일로 알려 드려요.<br>
-      · <b>해지:</b> 내 계정에서 언제든 ① <b>해지 신청</b>(만료일까지 쓰고 끝) 또는 ② <b>즉시 해지</b>(남은 기간을 날짜로 계산해 환불, 연구독은 쓴 달을 월 110,000원으로 계산) 중 골라요.<br>
+      · <b>해지:</b> 내 계정에서 언제든 해지해요. 해지하면 등록 카드의 자동결제가 풀려요. <b>월구독</b>은 환불 없이 만료일까지 쓰고 끝나요. <b>연구독</b>은 만료일까지 쓰거나, 즉시 해지하고 남은 기간을 환불받아요(쓴 달은 월 110,000원으로 계산).<br>
       · <b>7일 환불:</b> 첫 결제 후 <b>7일 안</b>이고 프로그램에 <b>처음 로그인하기 전</b>이면 내 계정에서 바로 전액 환불돼요. <a class="link" href="refund.html" target="_blank">환불 규정 보기</a><br>
       · 자동결제가 안 되면(한도 등) 하루에 한 번 다시 시도하고, 만료일 뒤 3일이 지나도 안 되면 해지돼요.<br>
       · 카드 결제 영수증이 세금 증빙이에요 (부가세 매입세액공제 가능).</div>
@@ -259,6 +259,7 @@ function signupView(pick) {
       <label class="chk all"><input type="checkbox" id="a_all"> 아래 내용에 모두 동의해요</label>
       ${AGREE.map(([k, t, full]) => `<label class="chk"><input type="checkbox" data-ag="${k}"> <span>(필수) ${t}${full ? ` <a class="link" id="a_view">전문 보기</a>` : ""}</span></label>`).join("")}
     </div>
+    ${INST()}
     <button class="wide" id="s_go"></button>
     <div class="err" id="err"></div></div>`;
   const label = () => ($("s_go").textContent = `동의하고 카드 등록 · ${won(PL[pick].total)} 결제하기`);
@@ -288,13 +289,18 @@ function signupView(pick) {
 }
 
 // 카드 등록 (토스 자동결제 창) → 끝나면 account.html?bill=ok&customerKey=…&authKey=… 로 돌아옴
+// 첫 결제 할부 (잭 2026-12-16): 카드 번호는 토스 창에서 넣고, 할부 개월은 그 전에 여기서 고름. 자동 갱신은 늘 일시불.
+const INST = () => `<div style="margin-top:12px"><label for="inst">첫 결제 방법</label>
+  <select id="inst"><option value="0">일시불</option>${[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((m) => `<option value="${m}">${m}개월 할부</option>`).join("")}</select>
+  <p class="sub" style="margin-top:6px">할부는 신용카드만 돼요. 무이자 행사가 없으면 할부 이자는 카드사에 내요. 다음 자동결제부터는 일시불이에요.</p></div>`;
 async function cardAuth() {
   if (!ME.pay_ready) throw new Error("카드결제가 아직 준비되지 않았어요. 판매자에게 문의해 주세요.");
   const st = await api("acct_card_start");
   if (typeof TossPayments !== "function") throw new Error("결제 창을 불러오지 못했어요. 새로고침한 뒤 다시 해 주세요.");
   const back = location.origin + location.pathname;
+  const inst = +($("inst")?.value || 0);
   const payment = TossPayments(st.client_key).payment({ customerKey: st.customer_key });
-  await payment.requestBillingAuth({ method: "CARD", successUrl: back + "?bill=ok", failUrl: back + "?bill=fail",
+  await payment.requestBillingAuth({ method: "CARD", successUrl: back + "?bill=ok" + (inst ? "&inst=" + inst : ""), failUrl: back + "?bill=fail",
                                      customerEmail: st.email || undefined, customerName: st.company || undefined });
 }
 async function cardReturn(qs) {
@@ -305,8 +311,9 @@ async function cardReturn(qs) {
   }
   app.innerHTML = `<div class="card"><div class="spin"></div><p class="sub" style="text-align:center">카드를 등록하고 결제하는 중이에요…</p></div>`;
   try {
-    const r = await api("acct_card_done", { auth_key: qs.get("authKey") || "", customer_key: qs.get("customerKey") || "" });
-    return { ok: true, msg: r.charged ? `✅ ${r.card} 카드로 ${won(r.order?.amount)} 결제됐어요. 이용권이 나왔어요!` : `✅ 자동결제 카드를 ${r.card}(으)로 바꿨어요.` };
+    const r = await api("acct_card_done", { auth_key: qs.get("authKey") || "", customer_key: qs.get("customerKey") || "", installment: +(qs.get("inst") || 0) });
+    return { ok: true, msg: r.charged ? `✅ ${r.card} 카드로 ${won(r.order?.amount)} 결제됐어요. 이용권이 나왔어요!` : r.resumed ? `✅ ${r.card} 카드를 등록하고 해지를 취소했어요. 만료일에 자동 결제돼요.`
+                                        : `✅ 자동결제 카드를 ${r.card}(으)로 바꿨어요.` };
   } catch (e) { return { ok: false, msg: e.message }; }
 }
 
@@ -317,7 +324,7 @@ async function pay(offerId) {
 }
 
 // ───────────── 3. 내 계정
-const ST = { approved: ["카드 등록·첫 결제 대기", "w"], active: ["사용 중", ""], ending: ["해지 신청 (만료일까지 사용)", "w"],
+const ST = { approved: ["카드 등록·첫 결제 대기", "w"], active: ["사용 중", ""], ending: ["해지됨 (만료일까지 사용)", "w"],
   terminated: ["해지됨", "b"], canceled: ["취소됨", "b"], rejected: ["거절됨", "b"], signed: ["확인 중", "w"] };
 function accountView() {
   const L = ME.license, c = ME.contract, off = ME.offers[0];
@@ -362,7 +369,7 @@ function accountView() {
   ${c ? `<div class="card"><h2>📄 계약</h2>
     <p class="sub">계약서 ${esc(c.terms_version)} · 동의 ${new Date(c.signed_at).toLocaleString("ko-KR")}</p>
     <div class="row2"><button class="ghost" id="c_view">계약서 보기</button>
-    ${["approved", "active"].includes(c.status) ? `<button class="warn" id="c_end">해지 신청 (만료일까지 쓰기)</button>` : ""}</div></div>` : ""}`;
+    ${["approved", "active"].includes(c.status) ? `<button class="warn" id="c_end">구독 해지 (만료일까지 쓰기)</button>` : ""}</div></div>` : ""}`;
   if ($("kc")) $("kc").onclick = () => navigator.clipboard.writeText(L.key).then(() => ($("kc").textContent = "복사됨 ✓"));
   if ($("p_go")) $("p_go").onclick = () => pay(off.id).catch((e) => alert(e.message));
   if ($("re")) $("re").onclick = signupView;
@@ -385,9 +392,12 @@ function accountView() {
   }));
   if ($("c_end")) $("c_end").onclick = async () => {
     const paid = c.status === "active";
-    if (!confirm(paid ? `해지를 신청할까요?\n\n· 다음 자동결제가 되지 않아요.\n· 만료일까지 쓰고 끝나요. (바로 끝내고 남은 기간을 환불받으려면 [지금 해지하고 남은 기간 환불]을 누르세요)${ME.refund7 && ME.refund7.ok ? " (전액 환불을 원하시면 위 [전액 환불] 버튼을 누르세요)" : ""}.\n· 만료일(${ymd(L.expires_at)})까지는 그대로 쓸 수 있어요.\n· 그 뒤 계약이 끝나요.`
+    if (!confirm(paid ? `해지할까요?\n\n· 등록한 카드의 자동결제가 풀려요.${c.cycle === "month" ? "\n· 월구독은 남은 기간 환불이 없어요" : "\n· 바로 끝내고 환불받으려면 [지금 해지하고 남은 기간 환불]을 누르세요"}${ME.refund7 && ME.refund7.ok ? " (전액 환불을 원하시면 위 [전액 환불] 버튼을 누르세요)" : ""}.\n· 만료일(${ymd(L.expires_at)})까지는 그대로 쓸 수 있어요.\n· 그 뒤 계약이 끝나요.`
                       : "첫 결제 전이라 가입 신청이 취소돼요. 취소할까요?")) return;
-    try { await api("acct_cancel"); ME = await api("acct_get"); accountView(); } catch (e) { alert(e.message); }
+    try {
+      await api("acct_cancel"); ME = await api("acct_get"); accountView();
+      if (paid) alert(`해지했어요. ${ymd(L.expires_at)}까지 쓰고 자동으로 끝나요.`);
+    } catch (e) { alert(e.message); }
   };
   if (c) wireSubCard(c);
 }
@@ -402,14 +412,15 @@ function subCard(c, L) {
       <tr><td>구독</td><td class="n"><b>${CYC[c.cycle] || "-"}</b>${c.next_cycle ? ` → 다음 결제부터 <b>${CYC[c.next_cycle]}</b>` : ""}</td></tr>
       <tr><td>자동결제 카드</td><td class="n">${c.card ? esc(c.card) : "등록 안 됨"}</td></tr>
       ${c.status === "active" ? `<tr><td>다음 결제</td><td class="n">${ymd(L?.expires_at)} · <b>${won(np.total)}</b> (부가세 포함)</td></tr>` : ""}
-      ${c.status === "ending" ? `<tr><td>해지 신청됨</td><td class="n">${ymd(L?.expires_at)}까지 쓰고 끝나요 (자동결제 없음)</td></tr>` : ""}
+      ${c.status === "ending" ? `<tr><td>해지됨</td><td class="n"><b>${ymd(L?.expires_at)}</b>까지 쓰고 자동으로 끝나요<br>등록 카드는 지웠고 더 결제되지 않아요</td></tr>` : ""}
     </tbody></table>
+    ${c.status === "approved" ? INST() : ""}
     <div class="row2" style="margin-top:12px">
       ${c.status === "approved" ? `<button id="sc_card">카드 등록하고 ${won(np.total)} 결제하기</button>`
+                                : c.status === "ending" ? `<button id="sc_card">카드 다시 등록하고 구독 계속하기</button>`
                                 : `<button class="ghost" id="sc_card">${c.card ? "카드 바꾸기" : "카드 등록"}</button>`}
       ${fail ? `<button id="sc_now">지금 다시 결제</button>` : ""}
       ${c.status !== "ending" ? `<button class="ghost" id="sc_cyc">${c.status === "approved" ? "" : "다음 결제부터 "}${CYC[c.next_cycle ? c.cycle : other]}으로 바꾸기</button>` : ""}
-      ${c.status === "ending" ? `<button id="sc_resume">해지 취소 (자동결제 다시 켜기)</button>` : ""}
     </div><div class="err" id="sc_err"></div></div>`;
 }
 function wireSubCard(c) {
@@ -425,9 +436,6 @@ function wireSubCard(c) {
     const p = (ME.plans || DEF_PLANS)[to];
     if (!confirm(`${c.status === "approved" ? "" : "다음 결제부터 "}${CYC[to]}(${won(p.total)}, 부가세 포함)으로 바꿀까요?`)) return;
     try { await api("acct_cycle", { cycle: to }); ME = await api("acct_get"); accountView(); } catch (e) { err(e); }
-  };
-  if ($("sc_resume")) $("sc_resume").onclick = async () => {
-    try { await api("acct_resume"); ME = await api("acct_get"); accountView(); flash("✅ 해지 신청을 취소했어요. 만료일에 다시 자동결제돼요."); } catch (e) { err(e); }
   };
 }
 function flash(msg, bad = false) {
