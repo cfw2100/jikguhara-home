@@ -93,6 +93,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const $ = (id) => document.getElementById(id);
 const hash = new URLSearchParams(location.hash.slice(1).replace(/^signup&?/, ""));   // login=… to=plans trial=…
 const wantSignup = location.hash.startsWith("#signup");
+// 체험 번호: 구글 로그인을 다녀오면 # 뒤가 사라지므로 이 창에만 기억 (잭 2026-12-19 체험 → 정식 이어받기)
+if (hash.get("trial")) sessionStorage.setItem("jk_trial", hash.get("trial"));
+const trialKey = () => hash.get("trial") || sessionStorage.getItem("jk_trial") || "";
 let ME = null;
 
 function modal(text) { $("mbody").textContent = text; $("modal").classList.add("on"); }
@@ -235,7 +238,7 @@ const AGREE = [
 function signupView(pick) {
   const PL = ME.plans || DEF_PLANS;
   pick = pick || hash.get("cycle") || "year";
-  const trial = hash.get("trial") || "";
+  const trial = trialKey();
   app.innerHTML = `<div class="steps"><span>① 이메일 인증</span><span class="on">② 구독·정보·동의</span><span>③ 카드 등록·결제</span><span>④ 설치·이용</span></div>
   <div class="card"><h1>구독 고르기</h1><div class="plans">${planCard(PL.year, pick === "year")}${planCard(PL.month, pick === "month")}</div>${AI_FEE}</div>
   <div class="card"><h1>가입 정보</h1><p class="sub">사업자등록증과 같게 넣어 주세요. 국세청에서 사업자 상태를 확인해요.</p>
@@ -331,13 +334,15 @@ function accountView() {
   const L = ME.license, c = ME.contract, off = ME.offers[0];
   const [st, cl] = ST[c?.status] || ["-", "b"];
   const live = c && ["approved", "active", "ending"].includes(c.status);
+  const gift = !live && L && !L.paid && L.plan === "pilot" && L.status === "active" && new Date(L.expires_at) > new Date();   // 잭이 승인한 이용권
   app.innerHTML = `
   ${(ME.notices || []).slice(0, 3).map((n) => `<div class="alert ${n.kind === "end" || n.kind === "d7" ? "red" : ""}">${esc(n.message)}</div>`).join("")}
-  <div class="card"><h1>${esc(ME.customer?.company || "")} <span class="tag ${cl}">${st}</span></h1>
+  <div class="card"><h1>${esc(ME.customer?.company || "내 계정")} ${c || gift ? `<span class="tag ${gift ? "" : cl}">${gift ? "사용 가능" : st}</span>` : ""}</h1>
     <p class="sub">${esc(ME.email)}${c && CYC[c.cycle] ? ` · ${CYC[c.cycle]}` : ""}</p>
     ${L && L.paid ? `<label>이용권 번호 (프로그램 › 환경설정 › 🔑 이용권에 넣어요)</label>
       <div class="key"><span id="k">${esc(L.key)}</span><button class="ghost" id="kc">복사</button></div>
       <div class="row2"><span>만료일 <b>${ymd(L.expires_at)}</b></span></div>`
+      : gift ? `<p>정식판을 <b>${ymd(L.expires_at)}</b>까지 쓸 수 있어요. 아래에서 설치 파일을 받아 주세요.</p>`
       : `<p>${live ? "결제가 끝나면 이용권 번호가 여기 나와요." : "지금은 이용 중인 계약이 없어요."}</p>`}
   </div>
   ${live ? subCard(c, L) : ""}
@@ -347,7 +352,7 @@ function accountView() {
       <tr><td><b>결제 금액</b></td><td class="n"><b>${won(off.amount)}</b></td></tr></tbody></table>
     ${off.expires_at ? `<p class="sub" style="margin-top:8px">결제 기한: ${ymd(off.expires_at)}</p>` : ""}
     <button class="wide" id="p_go">${won(off.amount)} 카드로 결제하기</button></div>` : ""}
-  ${!live ? `<div class="card"><h2>다시 가입하기</h2><p class="sub">월구독·연구독 중 골라 다시 구독해요 (부가세 별도).</p>
+  ${!live && !gift ? `<div class="card"><h2>${c ? "다시 가입하기" : "구독하기"}</h2><p class="sub">월구독·연구독 중 골라 구독해요 (부가세 별도).</p>
     <button id="re">가입 정보 넣기</button></div>` : ""}
   ${L && L.paid && L.expires_at && new Date(L.expires_at) > new Date() ? `<div class="card"><h2>💰 코인 충전</h2>
     <p class="sub">AI 영상 등에 쓰는 코인이에요. 1코인 = 100원 (<b>부가세 별도</b>). 결제할 때 부가세 10%가 더해져요. 많이 충전하면 보너스가 붙어요.</p>
@@ -548,7 +553,7 @@ async function boot() {
     if (error) return loginView("로그인 링크가 지났어요. 이메일 인증번호로 로그인해 주세요.");
   }
   const { data: { session } } = await sb.auth.getSession();
-  const wantPlans = (hash.get("to") || new URLSearchParams(location.search).get("to")) === "plans";
+  const to = hash.get("to") || new URLSearchParams(location.search).get("to") || "", wantPlans = to === "plans";
   if (!session) {
     if (wantPlans) return plansView(null, false);
     return loginView();
@@ -575,9 +580,10 @@ async function boot() {
   if (wantPlans && !(ME.contract && ["approved", "active", "ending"].includes(ME.contract.status) && ME.license?.paid && !ME.offers.length)) {
     hash.delete("to"); return plansView(ME.plans, true);
   }
-  if (hash.get("to") !== "download" && (!ME.contract || (["terminated", "canceled", "rejected"].includes(ME.contract.status) && !ME.offers.length && wantSignup))) return signupView();
+  const gift = ME.license && ME.license.plan === "pilot" && ME.license.status === "active" && new Date(ME.license.expires_at) > new Date();
+  if (to !== "download" && !(gift && !ME.contract) && (!ME.contract || (["terminated", "canceled", "rejected"].includes(ME.contract.status) && !ME.offers.length && wantSignup))) return signupView();
   accountView();
-  if ((hash.get("to") || "") === "download" && $("install")) $("install").scrollIntoView({ behavior: "smooth" });
+  if (to === "download" && $("install")) $("install").scrollIntoView({ behavior: "smooth" });
 }
 boot();
 </script>
