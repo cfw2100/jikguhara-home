@@ -78,6 +78,7 @@
 <div class="modal" id="modal"><div class="in"><div class="body" id="mbody"></div><div class="foot"><button class="ghost" id="mclose">닫기</button></div></div></div>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 <script src="config.js"></script>
+<script src="install-guide.js"></script>
 <script type="module">
 // 직구하라 내 계정 (잭 2026-12-13): AI 구독 결제와 같은 방식.
 // 이메일 인증번호 로그인 → (처음이면) 사업자 정보 + 사전 고지 동의 → 카드결제 → 이용권 / 갱신·영수증·해지·코인 충전.
@@ -506,7 +507,7 @@ function installCard(L) {
   const exp = L && L.expires_at ? new Date(L.expires_at) : null, ok = exp && exp > new Date() && L.status === "active";
   return `<div class="card" id="install"><h2>⬇ 프로그램 다운로드·설치</h2>
     <p class="sub">${paid ? "직구하라 정식판" : "직구하라 7일 무료 체험판"} · 버전 ${esc(I.version || "")} · ${esc(I.size || "")} · Windows 10·11 (64비트)</p>
-    <a href="${esc(url)}" rel="noopener"><button class="wide" style="margin-top:0">⬇ ${paid ? "직구하라 설치 파일 받기" : "무료 체험판 받기 (7일)"}</button></a>
+    <a href="${esc(url)}" rel="noopener" data-guide="${paid ? "full" : "trial"}" data-email="${esc(ME.email)}"><button class="wide" style="margin-top:0">⬇ ${paid ? "직구하라 설치 파일 받기" : "무료 체험판 받기 (7일)"}</button></a>
     ${ME.refund7 && ME.refund7.ok ? `<div class="alert" style="margin-top:12px">7일 전액 환불을 생각 중이면 <b>프로그램에 로그인하기 전</b>에 아래 [전액 환불]을 먼저 눌러 주세요. 로그인하면 환불 대상이 아니에요.</div>` : ""}
     <div class="notice" style="margin-top:14px"><b>설치 방법</b><br>
       ① 위 버튼으로 설치 파일(<b>ZIP</b>)을 받아요.<br>

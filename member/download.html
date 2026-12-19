@@ -17,7 +17,7 @@
 <div class="card" style="text-align:center">
 <h1>7일 무료 체험</h1>
 <p class="sub">해외구매대행 상품 등록·관리 자동화 — 카드 등록 없이 바로 써 보세요.</p>
-<a class="btn" id="dl" href="#">⬇ 무료 체험판 받기</a>
+<a class="btn" id="dl" data-guide="trial" href="#">⬇ 무료 체험판 받기</a>
 <p class="sub" id="ver" style="margin:10px 0 0"></p>
 </div>
 <div class="card"><h2>설치 방법</h2>
@@ -42,6 +42,7 @@
 </main>
 <footer id="biz"></footer>
 <script src="config.js"></script>
+<script src="install-guide.js"></script>
 <script>const C=window.PAY_CONFIG||{},I=C.INSTALL||{},esc=e=>String(e??"").replace(/[&<>"']/g,(e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[e])));if(I.trial&&(document.getElementById("dl").href=I.trial),C.PILOT){document.querySelector("h1").textContent="🧪 시범 사용 신청",document.querySelector(".card .sub").innerHTML="직구하라는 지금 시범 운영 중이에요.<br>① 가입 → ② 시범 사용 신청 → ③ 판매자 승인 → ④ 내 계정에서 프로그램 받기";const e=document.getElementById("dl");e.href="account.html#signup",e.textContent="가입하고 시범 사용 신청하기";const t=document.createElement("a");t.className="btn g",t.style.marginTop="10px",t.href="account.html#to=download",t.textContent="이미 가입했어요 → 로그인",e.after(t),document.querySelectorAll(".card")[1].querySelector("ol li:last-child").innerHTML="프로그램을 켜고 <b>홈페이지와 같은 이메일로 로그인</b>하면 바로 써요.",document.querySelectorAll(".card")[1].querySelector(".notice").innerHTML="· 승인되면 정해진 기간 동안 모든 기능을 무료로 써요. PC 1대.<br>· 필요한 것: Windows 10·11 (64비트), 인터넷 연결",document.querySelectorAll(".card")[2].style.display="none"}document.getElementById("ver").textContent=[I.version&&`버전 ${I.version}`,I.size,"Windows 10·11"].filter(Boolean).join(" · "),document.getElementById("biz").innerHTML=(C.BIZ||[]).map(esc).join("<br>")+((C.BIZ||[]).length?"<br>":"")+'<a href="refund.html">환불 규정</a> · <a href="privacy.html">개인정보처리방침</a>';</script>
 </body>
 </html>
